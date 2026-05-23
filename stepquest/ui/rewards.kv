@@ -1,0 +1,61 @@
+#:kivy 2.0
+# Rewards Store screen layout
+# Reward cards are built dynamically in RewardsScreen._populate_catalog()
+# and injected into rewards_list. This KV file owns the chrome only.
+
+
+<RewardsScreen>:
+    MDBoxLayout:
+        orientation: "vertical"
+        md_bg_color: app.theme_cls.bg_normal
+
+        # ── App Bar ──────────────────────────────────────────────────────────
+        MDTopAppBar:
+            title: "Rewards Store"
+            left_action_items: [["arrow-left", lambda x: root.go_back()]]
+            md_bg_color: app.theme_cls.primary_color
+            elevation: 2
+
+        # ── Balance banner ───────────────────────────────────────────────────
+        MDBoxLayout:
+            size_hint_y: None
+            height: "52dp"
+            padding: "18dp", "8dp", "18dp", "8dp"
+            md_bg_color: 1.0, 0.95, 0.7, 1
+
+            MDLabel:
+                id: balance_label
+                text: "⚡ 0 Quest Points available"
+                font_style: "Subtitle1"
+                bold: True
+                halign: "center"
+                valign: "middle"
+                theme_text_color: "Custom"
+                text_color: 0.5, 0.35, 0.0, 1
+
+        # ── Section header ───────────────────────────────────────────────────
+        MDBoxLayout:
+            size_hint_y: None
+            height: "44dp"
+            padding: "18dp", "10dp", "18dp", "4dp"
+
+            MDLabel:
+                text: "Spend your points"
+                font_style: "H6"
+                bold: True
+
+        # ── Scrollable rewards list ──────────────────────────────────────────
+        # Cards are added programmatically; this container just sets the
+        # scroll direction and spacing.
+        MDScrollView:
+            do_scroll_x: False
+
+            MDBoxLayout:
+                id: rewards_list
+                orientation: "vertical"
+                spacing: "10dp"
+                padding: "14dp", "4dp", "14dp", "20dp"
+                adaptive_height: True
+
+        # ── Empty-state label (shown until _populate_catalog runs) ───────────
+        # Removed from view once list is populated; purely declarative placeholder.

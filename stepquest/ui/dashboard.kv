@@ -1,0 +1,192 @@
+#:kivy 2.0
+# Dashboard screen layout
+#
+# The CircularProgress widget is defined in widgets/circular_progress.py
+# and imported into main.py before this KV file is loaded, so Kivy's
+# class registry already knows about it when the rule below is parsed.
+#:import CircularProgress widgets.circular_progress.CircularProgress
+
+
+<DashboardScreen>:
+    MDBoxLayout:
+        orientation: "vertical"
+        md_bg_color: app.theme_cls.bg_normal
+
+        # ── Top App Bar ──────────────────────────────────────────────────────
+        MDTopAppBar:
+            title: "StepQuest"
+            md_bg_color: app.theme_cls.primary_color
+            elevation: 2
+            right_action_items:
+                [["gift-outline", lambda x: root.go_to_rewards(), "Rewards"], ["logout", lambda x: root.sign_out(), "Sign Out"]]
+
+        MDScrollView:
+            do_scroll_x: False
+
+            MDBoxLayout:
+                orientation: "vertical"
+                padding: "18dp", "18dp", "18dp", "24dp"
+                spacing: "18dp"
+                adaptive_height: True
+
+                # ── Greeting ─────────────────────────────────────────────────
+                MDLabel:
+                    id: greeting_label
+                    text: "Hey there! 👋"
+                    font_style: "H5"
+                    bold: True
+                    size_hint_y: None
+                    height: self.texture_size[1]
+
+                MDLabel:
+                    id: user_email_label
+                    text: ""
+                    font_style: "Caption"
+                    theme_text_color: "Secondary"
+                    halign: "left"
+                    size_hint_y: None
+                    height: self.texture_size[1]
+
+                MDLabel:
+                    text: "Here's your progress today"
+                    font_style: "Body2"
+                    theme_text_color: "Secondary"
+                    size_hint_y: None
+                    height: self.texture_size[1]
+
+                # ── Circular progress card ───────────────────────────────────
+                # The ring and step labels share a FloatLayout so the text
+                # floats centred inside the drawn arc.
+                MDCard:
+                    size_hint_y: None
+                    height: "300dp"
+                    padding: "20dp"
+                    elevation: 4
+                    radius: [16]
+
+                    FloatLayout:
+
+                        # The animated progress ring fills the card
+                        CircularProgress:
+                            id: progress_arc
+                            size_hint: 1, 1
+                            pos_hint: {"center_x": 0.5, "center_y": 0.5}
+
+                        # Step count + goal label, centred inside the ring
+                        MDBoxLayout:
+                            orientation: "vertical"
+                            size_hint: None, None
+                            size: "180dp", "80dp"
+                            pos_hint: {"center_x": 0.5, "center_y": 0.5}
+                            spacing: "2dp"
+
+                            MDLabel:
+                                id: step_label
+                                text: "0"
+                                font_style: "H3"
+                                bold: True
+                                halign: "center"
+                                theme_text_color: "Custom"
+                                text_color: app.theme_cls.primary_color
+
+                            MDLabel:
+                                id: goal_label
+                                text: "/ 10,000 steps"
+                                font_style: "Caption"
+                                halign: "center"
+                                theme_text_color: "Secondary"
+
+                # ── Stats row ────────────────────────────────────────────────
+                MDBoxLayout:
+                    orientation: "horizontal"
+                    size_hint_y: None
+                    height: "110dp"
+                    spacing: "14dp"
+
+                    # Quest Points mini-card
+                    MDCard:
+                        orientation: "vertical"
+                        padding: "14dp", "10dp", "14dp", "10dp"
+                        spacing: "4dp"
+                        elevation: 3
+                        radius: [12]
+
+                        MDLabel:
+                            text: "⚡"
+                            font_style: "H5"
+                            halign: "center"
+                            size_hint_y: None
+                            height: "38dp"
+                            valign: "middle"
+
+                        MDLabel:
+                            id: points_label
+                            text: "0 QP"
+                            font_style: "H6"
+                            bold: True
+                            halign: "center"
+                            theme_text_color: "Custom"
+                            text_color: 1.0, 0.70, 0.0, 1
+
+                        MDLabel:
+                            text: "Quest Points"
+                            font_style: "Caption"
+                            halign: "center"
+                            theme_text_color: "Secondary"
+
+                    # Streak mini-card (stub — wire to a streak service later)
+                    MDCard:
+                        orientation: "vertical"
+                        padding: "14dp", "10dp", "14dp", "10dp"
+                        spacing: "4dp"
+                        elevation: 3
+                        radius: [12]
+
+                        MDLabel:
+                            text: "🔥"
+                            font_style: "H5"
+                            halign: "center"
+                            size_hint_y: None
+                            height: "38dp"
+                            valign: "middle"
+
+                        MDLabel:
+                            text: "1 Day"
+                            font_style: "H6"
+                            bold: True
+                            halign: "center"
+
+                        MDLabel:
+                            text: "Active Streak"
+                            font_style: "Caption"
+                            halign: "center"
+                            theme_text_color: "Secondary"
+
+                # ── Today's breakdown card (visual stub) ─────────────────────
+                MDCard:
+                    orientation: "horizontal"
+                    size_hint_y: None
+                    height: "72dp"
+                    padding: "20dp", "14dp", "20dp", "14dp"
+                    elevation: 2
+                    radius: [12]
+                    md_bg_color: app.theme_cls.primary_light
+
+                    MDLabel:
+                        text: "🚶 Keep it up! Every 100 steps = 1 Quest Point"
+                        font_style: "Body2"
+                        theme_text_color: "Custom"
+                        text_color: 0, 0.3, 0.27, 1
+                        halign: "center"
+                        valign: "middle"
+
+                # ── Rewards CTA ──────────────────────────────────────────────
+                MDRaisedButton:
+                    text: "Open Rewards Store  →"
+                    size_hint_x: 1
+                    height: "52dp"
+                    font_size: "15sp"
+                    md_bg_color: 1.0, 0.76, 0.03, 1
+                    text_color: 0, 0, 0, 0.87
+                    elevation: 4
+                    on_release: root.go_to_rewards()

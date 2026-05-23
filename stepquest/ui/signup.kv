@@ -1,0 +1,142 @@
+#:kivy 2.0
+# Sign-up screen layout — Material Design, KivyMD 1.x
+#
+# IDs exposed to SignupScreen (screens/signup_screen.py):
+#   name_field    — MDTextField  (full name input)
+#   email_field   — MDTextField  (email input)
+#   password_field— MDTextField  (password input)
+#   confirm_field — MDTextField  (confirm password input)
+#   error_label   — MDLabel      (shows validation / auth errors in red)
+#   create_btn    — MDRaisedButton (disabled while loading)
+#   loading       — MDSpinner    (active while auth runs on background thread)
+
+
+<SignupScreen>:
+    MDBoxLayout:
+        orientation: "vertical"
+        md_bg_color: app.theme_cls.bg_normal
+
+        # ── Top bar with back arrow ───────────────────────────────────────────
+        MDTopAppBar:
+            title: ""
+            left_action_items: [["arrow-left", lambda x: root.go_to_login()]]
+            md_bg_color: app.theme_cls.primary_color
+            elevation: 0
+
+        # ── Scrollable form ───────────────────────────────────────────────────
+        MDScrollView:
+            MDBoxLayout:
+                orientation: "vertical"
+                padding: "28dp", "20dp", "28dp", "32dp"
+                spacing: "14dp"
+                adaptive_height: True
+
+                Widget:
+                    size_hint_y: None
+                    height: "12dp"
+
+                MDLabel:
+                    text: "Join StepQuest"
+                    font_style: "H5"
+                    bold: True
+                    halign: "center"
+                    size_hint_y: None
+                    height: self.texture_size[1]
+
+                MDLabel:
+                    text: "Earn rewards for every step you take"
+                    font_style: "Body2"
+                    halign: "center"
+                    theme_text_color: "Secondary"
+                    size_hint_y: None
+                    height: self.texture_size[1]
+
+                Widget:
+                    size_hint_y: None
+                    height: "10dp"
+
+                # ── Full name ─────────────────────────────────────────────────
+                MDTextField:
+                    id: name_field
+                    hint_text: "Full name"
+                    icon_right: "account-outline"
+                    mode: "rectangle"
+                    size_hint_y: None
+                    height: "56dp"
+
+                # ── Email ─────────────────────────────────────────────────────
+                MDTextField:
+                    id: email_field
+                    hint_text: "Email address"
+                    icon_right: "email-outline"
+                    mode: "rectangle"
+                    input_type: "mail"
+                    size_hint_y: None
+                    height: "56dp"
+
+                # ── Password ──────────────────────────────────────────────────
+                MDTextField:
+                    id: password_field
+                    hint_text: "Password (min 8 characters)"
+                    icon_right: "eye-off"
+                    password: True
+                    mode: "rectangle"
+                    size_hint_y: None
+                    height: "56dp"
+
+                # ── Confirm password ──────────────────────────────────────────
+                MDTextField:
+                    id: confirm_field
+                    hint_text: "Confirm password"
+                    icon_right: "eye-off"
+                    password: True
+                    mode: "rectangle"
+                    size_hint_y: None
+                    height: "56dp"
+                    on_text_validate: root.on_email_sign_up()
+
+                # ── Error label ───────────────────────────────────────────────
+                MDLabel:
+                    id: error_label
+                    text: ""
+                    theme_text_color: "Custom"
+                    text_color: 0.85, 0.15, 0.15, 1
+                    font_style: "Caption"
+                    halign: "center"
+                    size_hint_y: None
+                    height: "20dp"
+
+                # ── Create Account button ─────────────────────────────────────
+                MDRaisedButton:
+                    id: create_btn
+                    text: "Create Account"
+                    size_hint_x: 1
+                    height: "52dp"
+                    font_size: "15sp"
+                    on_release: root.on_email_sign_up()
+
+                # ── Loading spinner ───────────────────────────────────────────
+                MDSpinner:
+                    id: loading
+                    size_hint: None, None
+                    size: "36dp", "36dp"
+                    pos_hint: {"center_x": 0.5}
+                    active: False
+
+                # ── Login link ────────────────────────────────────────────────
+                MDBoxLayout:
+                    size_hint_y: None
+                    height: "36dp"
+                    spacing: "4dp"
+                    pos_hint: {"center_x": 0.5}
+
+                    MDLabel:
+                        text: "Already have an account?"
+                        font_style: "Body2"
+                        halign: "right"
+                        theme_text_color: "Secondary"
+
+                    MDTextButton:
+                        text: "Sign In"
+                        font_size: "14sp"
+                        on_release: root.go_to_login()

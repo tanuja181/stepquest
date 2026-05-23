@@ -1,0 +1,32 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# StepQuest — Python dependencies
+#
+# Desktop development / testing:
+#   pip install -r requirements.txt
+#   python main.py
+#
+# Android cross-compilation: managed by Buildozer via buildozer.spec [requirements]
+# iOS cross-compilation:     managed by kivy-ios toolchain
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Core UI framework ─────────────────────────────────────────────────────────
+kivy==2.3.0
+kivymd==1.1.1
+
+# ── Platform hardware access ──────────────────────────────────────────────────
+# Plyer provides a unified Python API for device sensors (accelerometer,
+# GPS, battery, etc.) across Android, iOS, macOS, Windows, Linux.
+plyer>=2.1.0
+
+# ── Networking (Firebase REST calls) ─────────────────────────────────────────
+requests>=2.31.0
+
+# ── Inter-process communication (main app ↔ Android background service) ───────
+python-osc>=1.8.3
+
+# ── Development / testing only (not deployed to mobile) ──────────────────────
+pytest>=7.4.0
+pytest-mock>=3.12.0
+
+# ── Type stubs (optional, for IDE support) ────────────────────────────────────
+# kivy-stubs
